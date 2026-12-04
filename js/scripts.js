@@ -292,6 +292,7 @@ jQuery(document).ready(function ($) {
         currency: 'CONTACT_FORM'
     });
   });
+	
   for (let mailto of document.querySelectorAll("[href^='mailto:']")) {
     mailto.addEventListener('click', e => {
         const clickTarget = mailto.matches(".hot-menu a") ? "FOOTER" : mailto.matches(".header a") ? "HEADER" : "CONTENT";
@@ -303,6 +304,7 @@ jQuery(document).ready(function ($) {
     });
   }
   for (let tel of document.querySelectorAll("[href^='tel:']")) {
+	  tel.setAttribute('onclick', `return gtag_report_conversion('${tel.href}');`);
     tel.addEventListener('click', e => {
         const clickTarget = tel.matches(".hot-menu a") ? "FOOTER" : tel.matches(".header a") ? "HEADER" : "CONTENT";
         gtag("event", "conversion", {

@@ -1,6 +1,6 @@
 <?php if ( get_the_ID() != 14 ) : ?>
 <?php get_template_part( 'template-parts/universal', 'content' ); ?>
-<?php endif; ?> 
+<?php endif; ?>   
 <section class="section hot-menu">
     <div class="container">
         <div class="hot-menu__columns">
@@ -163,6 +163,13 @@
             </div>
         </div>
     </footer>
+<?php if ( get_the_ID() != 2880 ) : ?>
+	<div class="fixed-btn">
+		<a href="<?=get_home_url();?>/konsultacje-porady-prawne-online/">
+			<img src="<?=get_template_directory_uri();?>/img/consultation.svg">
+		</a>
+	</div>
+<?php endif; ?> 
 <?php } ?>
 <?php if (have_rows('mobile_icons', 'option')): ?>
     <div class="bottom-bar">
@@ -184,7 +191,14 @@
                     </a>
                 </li>
                 <?php endif; ?>
-            <?php endwhile; ?>                                    
+            <?php endwhile; ?>
+				<?php if ( get_the_ID() != 2880 ) : ?>
+					<li>
+						<a href="<?=get_home_url();?>/konsultacje-porady-prawne-online/" class="consultation-btn-mobile">
+							<img src="<?=get_template_directory_uri();?>/img/consultation.svg">                                  
+						</a>
+					</li>
+				<?php endif; ?>
         </ul>
     </div>
 <?php endif; ?>

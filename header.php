@@ -7,6 +7,23 @@
     <title><?php wp_title('|', true, 'right'); ?></title>
     <link rel="profile" href="https://gmpg.org/xfn/11"/>
     <link rel="pingback" href="<?php bloginfo('pingback_url'); ?>"/>
+
+	<script>document.addEventListener("wpcf7mailsent", async (event) => {
+		const shash = (str) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(hash => Array.from(new Uint8Array(hash)).map(byte => byte.toString(16).padStart(2, '0')).join(''));
+		const conv = {
+			'send_to': 'AW-11120266163/iY33CJaq4dkaELOXx7Yp',
+			'value': 1.0,
+			'currency': 'PLN'
+		};
+		for (let i of event.detail.inputs) {
+			switch (i.name) {
+			case "your-email": conv.email = await shash(i.value); break;
+			case "your-tel": conv.phone_number = await shash(i.value); break;
+			default: break;
+			}
+		}
+		gtag('event', 'conversion', conv);
+	})</script>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -57,6 +74,9 @@
         })(window,document,'script','dataLayer','GTM-PNSNR2Z');</script>
     <!-- End Google Tag Manager -->
     <?php wp_head(); ?>
+	<script>gtag('config', 'AW-11120266163');</script>
+	<script> function gtag_report_conversion(url) { var callback = function () { if (typeof(url) != 'undefined') { window.location = url; } }; gtag('event', 'conversion', { 'send_to': 'AW-11120266163/dE_LCL_Y2f4bELOXx7Yp', 'value': 1.0, 'currency': 'PLN', 'event_callback': callback }); return false; } </script> 
+	<script> gtag('config', 'AW-11120266163/RXAMCLzY2f4bELOXx7Yp', { 'phone_conversion_number': '698 628 303' }); </script> 
 </head>
 <body <?php body_class(); ?>>
 <!-- Google Tag Manager (noscript) -->
